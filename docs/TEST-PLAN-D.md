@@ -2,7 +2,11 @@
 
 > 责任人：范明律（质量与合规总监）　|　工作面：测试与合成夹具面（`tools/**`、本文档）
 > 依据：team-lead 派单、`docs/D-00-架构与契约.md`、docs/07（测试与 CI 卡点）、docs/09（Minium E2E）、docs/13（踩坑实证）、docs/24（内容安全）、docs/41（2026 隐私新规）。
-> 版本：v2（2026-11-29 端到端独立实测后回填）。
+> 版本：v3（2026-11-29 前端定版后最终复测 + 公开内容安全复核回填）。
+
+## 探测路径口径（最终态，以实际代码为准）
+
+主理人已更正并统一：三页（`index.js:22`、`recommend.js:21`、`store.js:34`）均为无参 `displayFetch()`，探测路径由 `miniprogram/utils/request.js:71` 的 `DISPLAY_PROBE_PATH='/api/display/home'` **单点决定**（公开只读、无参、不鉴权）；`/api/display/home`、`/recommend`、`/store` 三接口同源同字节（API-01 已实测 704B×3 完全一致）。合入逻辑在 `seed.applyRemoteDisplay()`（`utils/seed.js:87`）：只合入 `storeName`/`description`/`product.name`/`priceText`/`stockText`/`displayStatus` 文案字段，ID 锁 `AXSC-001`/`SYN-P001`、`price`/`stock` 保留 SYN 标记，异常/失败原样回退 seed。下文涉及探测路径一律以此最终态为准。
 
 ## 0. 口径纪律与诚实声明（先读）
 
@@ -10,9 +14,10 @@
 - **实测状态定义**：通过 = 本轮真实执行且结果符合预期；失败 = 本轮真实执行且不符合；**未验证 = 本轮未执行（缺真机/DevTools、缺真实配置、属运行时视觉/计时行为）**。
 - **本轮实际执行范围**（均真实跑过，命令与输出摘要见第 2 节）：
   1. `node tools/verify-display.js` 静态契约校验；
-  2. 本地真实启动 API 服务（临时端口 3199）并跑 12 项端到端用例（`node tools/e2e-api-check.js`）；
+  2. 本地真实启动 API 服务（临时端口 3199）并跑 **15 项**端到端用例（`node tools/e2e-api-check.js`，含 3 项 remote 合入/回退安全）；
   3. 端口口径核实；
-  4. 插件三脚本质量门禁（trap-selfcheck.py / check-package-size.py / quality-gate.js）。
+  4. 插件三脚本质量门禁（trap-selfcheck.py / check-package-size.py / quality-gate.js）；
+  5. **公开内容安全复核**（对 `tools/**` 与 `docs/TEST-PLAN-D.md` 我方文件扫描，见第 2.5 节）。
 - **未做项**：微信开发者工具真机/模拟器人工走查、断网注入、Minium 真机云测、OCR（本轮不实现）、任何截图采集。相关用例保持「未验证」，**证据列中的截图路径一律为【待采集】，未虚构**。
 - **绝不承诺一次过审**：审核受类目资质、规则变动、人工抽检影响，无法保证「一次过」。本计划只做全链路合规体检，降低驳回风险；本阶段为本地展示版，不提交审核。
 - **性能目标非实测**：「点入可见 ≤1 秒」为【用户目标·未实测】，未计时，不写达标。
@@ -58,12 +63,15 @@
 
 脚本自启 `admin/server.js`（`LOCAL_PORT=3199` 临时端口，避开默认端口），实测后**还原 `admin/data/state.json` 并停止服务**。
 
-**结果：PASS=12 / FAIL=0 / 总计=12，退出码 0。**
+**结果：PASS=15 / FAIL=0 / 总计=15，退出码 0**（最终代码态重跑）。
 
 | 编号 | 用例 | 结果 | 输出摘要 |
 |---|---|---|---|
 | API-01 | 三接口 GET 字节一致 + 200 | 通过 | `/api/display/home`、`/recommend`、`/store?storeId=AXSC-001&productId=SYN-P001` 均 200，字节长度 704/704/704，完全一致=true |
 | API-02 | 合成标注与价格库存占位 | 通过 | `success=true synthetic=true price=null stock=null` |
+| MRG-01 | remote 有值：合入文案但 ID/合成价不被污染 | 通过 | ID保持=true、合成价保持=true、文案合入=true；`price=SYN`、`priceText` 更新为远端文案 |
+| MRG-02 | 恶意载荷无法污染 ID/真实价格 | 通过 | 注入 `storeId=OTHER-001/productId=REAL-999/price=99999` 后，实际仍为 `AXSC-001/SYN-P001/SYN/SYN`（仅文案字段更新） |
+| MRG-03 | remote 为 null/失败/结构缺失时原样回退 seed 保首屏 | 通过 | 6 种异常载荷（null/undefined/{}/success:false/data:null/结构缺失）全部回退，seed `priceText` 未变 |
 | API-03 | guest 写 403 | 通过 | HTTP=403 errcode=-403 |
 | API-04 | merchant 同源读 200 | 通过 | login=200 read=200 role=merchant |
 | API-05 | merchant 同源写 200 | 通过 | HTTP=200 success=true |
@@ -99,6 +107,22 @@
 **WARN=18 的如实说明（全工程口径）**：全部为 D3 `console.log` 提示，落在 `admin/server.js`（本地服务启动提示 3 处）与 `tools/*.js`（测试脚本输出 15 处）。这些**不属于小程序提审代码**（提审只提交 `miniprogram/`），且对 `miniprogram/` 单独扫描为 0 WARN。`app.js` 的 console.info WARN 已由架构面清除，**当前扫描中已不存在**。
 
 > **验证要证伪 · 自查修正记录**：首次全工程 `trap-selfcheck` 报 **BLOCKER=1（G1 支付验签缺失）**。定位根因为方 `verify-display.js` 的禁词表里写了 `wx.requestPayment` 字面量，被 G1 规则误判为「工程含真实支付流程」。已将该字面量改为拼接构造，重跑后 G1 假阳性消除，**BLOCKER=0**。同为测试脚本缺陷，非业务缺陷，留痕。
+
+### 2.5 公开内容安全复核（本库为独立公开库）
+
+> 背景【主理人提供】：本 D 库为独立公开库 `https://github.com/huhongchuan0422-creator/xuanjun-mini-program-d.git`，remote 已绑定（本地 `git remote -v` 已核到，未联网、未 commit/push）。
+
+复核范围：我方写入的 `tools/verify-display.js`、`tools/e2e-api-check.js`、`tools/synthetic/ocr-cases.json`、`tools/synthetic/README.md`、`docs/TEST-PLAN-D.md`。
+
+| 检查项 | 结论 | 证据 / 说明 |
+|---|---|---|
+| 无密钥/凭据真值 | **通过** | 模式扫描命中 3 处均为**检测规则字面量**：`verify-display.js:218`（密钥正则）、`e2e-api-check.js:186`（审计脱敏检测正则）、`TEST-PLAN-D.md:174`（检查项说明文字）。无 AppSecret/appid 真值/token/password/AKIA/sk- 真值。 |
+| 无 A/B/C 内容 | **通过** | 扫描 `A版/B版/C版/箱馆/竞品` 等无命中。 |
+| 无真实客户证件/银行卡数据 | **通过** | 扫描 16–19 位数字、身份证、手机号、银行卡模式均无真实命中；OCR 夹具均为合成占位，note 含「仅合成夹具，禁止真证件试验」。 |
+| 无生产配置 | **通过** | URL 扫描仅 `127.0.0.1` 本地回环；无生产域名/网关（生产 API 域名标【待确认】）。 |
+| 无私有日志 | **通过** | 无私人路径/内部记录；`requiredPrivateInfos`/`getPhoneNumber` 命中均为合规说明文字，非数据。 |
+
+**结论：我方写入的全部公开文件通过内容安全复核，未发现需回传的敏感命中。** 注：`tools/backup-checkpoint.sh` 非本面写入（未见我方交付清单），未纳入本次复核结论。
 
 ---
 
@@ -247,7 +271,7 @@
 
 | 判定 | 结论 |
 |---|---|
-| 路由 | **QA / 前端**：静态契约（10/10）与 API 端到端（12/12）已通过、端口闭环、门禁无 BLOCKER；剩余均为需 DevTools/真机的运行时视觉与交互（首屏断网、头像三态、点击耗时、编辑后前端一致性视觉）。 |
+| 路由 | **QA / 前端**：静态契约（10/10）与 API 端到端（15/15，含合入/回退安全 3 项）已通过、端口闭环、门禁无 BLOCKER、公开内容安全复核通过；剩余均为需 DevTools/真机的运行时视觉与交互（首屏断网、头像三态、点击耗时、编辑后前端一致性视觉）。 |
 | Engineer | 无需修复的业务缺陷；端口已由前端面闭环。 |
 | NoOne | 不适用（运行时用例仍待 DevTools/真机验证）。 |
 
@@ -270,7 +294,7 @@
 
 ## 11. 未验证项清单与所需真实配置【待确认】
 
-**本轮已实测通过**：静态契约 10 项、API 端到端 12 项、端口口径、质量门禁（miniprogram BLOCKER=0/WARN=0、包体 0.089MB）、JSON 夹具合法性。
+**本轮已实测通过**：静态契约 10 项、API 端到端 15 项（含 remote 合入/回退安全 3 项）、端口口径闭环、质量门禁（miniprogram BLOCKER=0/WARN=0、包体 0.089MB）、JSON 夹具合法性、公开内容安全复核通过。
 
 **仍未验证（需 DevTools/真机/真实配置）**：
 - 运行时视觉与交互：A-01~A-06 的视觉/断网/重试/计时、B-01~B-03 的点击跳转、C-01~C-03 的视觉点击、D-01/D-02/D-03/D-04 的前端视觉（D-03/D-04/D-05 已有 API 侧通过）、E-02/E-03 的前端刷新可见性、F-05 极限词全量扫描。
@@ -300,7 +324,7 @@
 ```bash
 # 静态契约（10 项）
 node tools/verify-display.js
-# 端到端 API（12 项，自启服务/自动还原 state.json/自动停服）
+# 端到端 API（15 项，自启服务/自动还原 state.json/自动停服）
 node tools/e2e-api-check.js
 # 质量门禁
 python <plugins>/scripts/trap-selfcheck.py <工程根>
