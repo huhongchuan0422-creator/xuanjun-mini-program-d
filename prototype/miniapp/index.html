@@ -254,20 +254,204 @@
         <p class="page-hint">前端展示状态读取口径【待确认】；本原型不触发任何发布动作。</p>
       </section>
 
-      <!-- ============ M4 入驻申请 ============ -->
+      <!-- ============ M4 入驻申请 · 可点击资料流程 S0~S7（合成演示） ============ -->
       <section class="page" data-page="M4">
-        <div class="page-title"><h2>M4 · 入驻申请</h2><p>分阶段占位 · 待确认字段</p></div>
-        <div class="notice-box">
-          <strong>原文口径保留</strong>
-          <p>执照 / 主体 / 法人 / 身份证正反 / 经营场景 / 行业 / 结算规则 / 结算账户；草稿、自动回填、核对进度。</p>
+        <div class="m4-demo-banner">合成资料演示·不提交真实证件·不接真实接口·非真实进件</div>
+        <div class="page-title"><h2>M4 · 入驻申请</h2><p>可点击资料流程 S0～S7 · 仅原型模拟</p></div>
+
+        <div class="m4-stepper" aria-label="入驻步骤（可点跳转，仅原型）">
+          <button type="button" class="active" data-step-go="S0">S0</button>
+          <button type="button" data-step-go="S1">S1</button>
+          <button type="button" data-step-go="S2">S2</button>
+          <button type="button" data-step-go="S3">S3</button>
+          <button type="button" data-step-go="S4">S4</button>
+          <button type="button" data-step-go="S5">S5</button>
+          <button type="button" data-step-go="S6">S6</button>
+          <button type="button" data-step-go="S7">S7</button>
         </div>
-        <div class="skeleton-card">
-          <div class="sk-label">申请进度</div>
-          <div class="skeleton-row"></div>
-          <div class="sk-label">材料项（占位）</div>
-          <div class="skeleton-upload">材料占位 · 不上传真实证件</div>
+
+        <div class="m4-persist">
+          <div>回执未知：已停住 —— 不重复上传、不自动提交，请等待回执或人工核对</div>
+          <div>图片上传 ≠ 正式进件；本演示不提交、不进件</div>
         </div>
-        <p class="page-hint">状态机与回填规则【待确认】；3578 / 2863 口径见 PC 原型 P4。</p>
+
+        <!-- S0 入驻入口与说明 -->
+        <div class="m4-step active" data-step="S0">
+          <div class="m4-card">
+            <div class="m4-head"><span class="m4-code">S0</span><h3>入驻入口与说明</h3></div>
+            <div class="m4-field"><span>流程步骤</span><b>S1 主体执照 → S2 法人证件 → S3 经营场景 → S4 店铺行业 → S5 结算账户 → S6 预览核对 → S7 状态回执</b></div>
+            <div class="m4-field"><span>边界声明</span><b>不接真实接口 / 不提交真实证件 / 不部署；仅用合成资料</b></div>
+            <div class="m4-synth">合成资料示例：本步无（仅说明）；真实接入点位置【待确认】</div>
+            <div class="m4-interact">状态：未开始（草稿前）。交互：步骤条可点跳转（仅原型）；全程常驻「上传≠正式进件」与回执未知停住提示。</div>
+            <div class="m4-error" data-m4-error="S0"></div>
+            <button type="button" class="m4-primary" data-m4-action="next">开始填写 ›</button>
+          </div>
+        </div>
+
+        <!-- S1 主体与营业执照 -->
+        <div class="m4-step" data-step="S1">
+          <div class="m4-card">
+            <div class="m4-head"><span class="m4-code">S1</span><h3>主体与营业执照</h3></div>
+            <div class="m4-field"><label for="m4-entity-type">主体类型</label>
+              <select id="m4-entity-type">
+                <option value="">请选择（枚举【待确认】）</option>
+                <option value="企业">企业</option>
+                <option value="个体工商户">个体工商户</option>
+                <option value="其他">其他【待确认】</option>
+              </select>
+            </div>
+            <div class="m4-field"><label for="m4-entity-name">主体名称</label><input id="m4-entity-name" type="text" placeholder="主体名称（字段schema【待确认】）"></div>
+            <div class="m4-field"><label for="m4-license">营业执照信息</label><textarea id="m4-license" rows="2" placeholder="执照字段【待确认：字段schema】"></textarea></div>
+            <div class="m4-chips"><span class="m4-chip">合成示例：SYNTHETIC-主体-0001</span><span class="m4-chip">SYN-LICENSE-0001</span></div>
+            <div class="m4-synth">合成资料示例：上列 SYN-* 为程序生成的虚构字符，非真实主体 / 执照。</div>
+            <div class="m4-interact">状态与交互：字段可改；「模拟 OCR 回填」写入合成值并标「合成」；「存草稿」仅本地留存（合成）；必填项未填就地拦截。</div>
+            <div class="m4-info" data-m4-info="S1"></div>
+            <div class="m4-error" data-m4-error="S1"></div>
+            <div class="m4-btns">
+              <button type="button" class="m4-ghost" data-m4-action="ocr-license">模拟 OCR 回填（合成）</button>
+              <button type="button" class="m4-ghost" data-m4-action="draft">存草稿</button>
+              <button type="button" class="m4-primary" data-m4-action="next">下一步 ›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- S2 法人与身份证正反面 -->
+        <div class="m4-step" data-step="S2">
+          <div class="m4-card">
+            <div class="m4-head"><span class="m4-code">S2</span><h3>法人与身份证正反面</h3></div>
+            <div class="m4-field"><label for="m4-legal-name">法人姓名</label><input id="m4-legal-name" type="text" placeholder="法人姓名（字段schema【待确认】）"></div>
+            <div class="m4-field"><label for="m4-legal-id">法人标识</label><input id="m4-legal-id" type="text" placeholder="法人标识（字段schema【待确认】）"></div>
+            <div class="m4-chip">合成示例：SYNTHETIC-PERSON-0002</div>
+            <div class="m4-slot" id="m4-id-front"><span>身份证正面 · 独立槽位</span><small class="slot-state">未选择合成图</small></div>
+            <button type="button" class="m4-ghost full" data-m4-action="id-front">选择合成图（正面）</button>
+            <div class="m4-slot" id="m4-id-back"><span>身份证反面 · 独立槽位</span><small class="slot-state">未选择合成图</small></div>
+            <button type="button" class="m4-ghost full" data-m4-action="id-back">选择合成图（反面）</button>
+            <div class="m4-synth">合成资料示例：SYN-ID-FRONT-0002 / SYN-ID-BACK-0002（占位框，不落地真实文件）。</div>
+            <div class="m4-interact">状态与交互：两面分别选图、分别预览；明示「不存真实证件」；未传齐时提交前核对报错。</div>
+            <div class="m4-info" data-m4-info="S2"></div>
+            <div class="m4-error" data-m4-error="S2"></div>
+            <div class="m4-btns"><button type="button" class="m4-ghost" data-m4-action="prev">‹ 上一步</button><button type="button" class="m4-primary" data-m4-action="next">下一步 ›</button></div>
+          </div>
+        </div>
+
+        <!-- S3 经营场景与门店照片（分支） -->
+        <div class="m4-step" data-step="S3">
+          <div class="m4-card">
+            <div class="m4-head"><span class="m4-code">S3</span><h3>经营场景与门店照片</h3></div>
+            <div class="m4-radio"><label><input type="radio" name="m4-scene" value="实体"> 实体（SYN-SCENE-ENTITY）</label></div>
+            <div class="m4-radio"><label><input type="radio" name="m4-scene" value="纯小程序"> 纯小程序（SYN-SCENE-MINI）</label></div>
+            <div class="m4-field"><span>其他枚举</span><b>【待确认：经营场景完整分支枚举】</b></div>
+            <div id="m4-photo-block" hidden>
+              <div class="m4-slot" id="m4-photo-1"><span>门店照片 01（实体必传）</span><small class="slot-state">未选择合成图</small></div>
+              <button type="button" class="m4-ghost full" data-m4-action="photo-1">选择合成门店照片 01</button>
+              <div class="m4-slot" id="m4-photo-2"><span>门店照片 02（实体必传）</span><small class="slot-state">未选择合成图</small></div>
+              <button type="button" class="m4-ghost full" data-m4-action="photo-2">选择合成门店照片 02</button>
+              <div class="m4-field"><span>数量 / 规格</span><b>【待确认：实体门店照片数量与规格】</b></div>
+            </div>
+            <div id="m4-nonentity-note" class="m4-note" hidden>非实体不沿用实体必传规则：纯小程序场景隐藏且不校验门店照片。</div>
+            <div class="m4-synth">合成资料示例：SYN-SCENE-ENTITY / SYN-SCENE-MINI；SYN-STORE-PHOTO-01/02。</div>
+            <div class="m4-interact">状态与交互：场景必选，未选点下一步拦截；选实体出现两照片槽位且未传报错；选纯小程序隐藏槽位且不校验照片。</div>
+            <div class="m4-info" data-m4-info="S3"></div>
+            <div class="m4-error" data-m4-error="S3"></div>
+            <div class="m4-btns"><button type="button" class="m4-ghost" data-m4-action="prev">‹ 上一步</button><button type="button" class="m4-primary" data-m4-action="next">下一步 ›</button></div>
+          </div>
+        </div>
+
+        <!-- S4 店铺名称与行业 / 费率 -->
+        <div class="m4-step" data-step="S4">
+          <div class="m4-card">
+            <div class="m4-head"><span class="m4-code">S4</span><h3>店铺名称与行业 / 费率</h3></div>
+            <div class="m4-field"><label for="m4-shop-name">商铺展示名</label><input id="m4-shop-name" type="text" placeholder="独立于主体名称，可改"></div>
+            <div class="m4-note">展示名独立于主体名称、可独立修改；与店名「蜜柚店」的展示口径【待确认】。</div>
+            <div class="m4-field"><label for="m4-industry">行业类目</label>
+              <select id="m4-industry"><option value="">请选择（真实枚举【待确认】）</option><option value="SYN-INDUSTRY-XXXX">SYN-INDUSTRY-XXXX（合成示例）</option></select>
+            </div>
+            <div class="m4-readonly">费率与结算周期：行业影响费率与结算周期；规则以适用原规范为准，具体值【待确认】。本原型不填任何数字。</div>
+            <div class="m4-synth">合成资料示例：SYN-展示名-演示店 / SYN-INDUSTRY-XXXX（均非真实值）。</div>
+            <div class="m4-interact">状态与交互：展示名可改；行业选择仅合成示例；费率 / 周期只读说明，不写死规则。</div>
+            <div class="m4-info" data-m4-info="S4"></div>
+            <div class="m4-error" data-m4-error="S4"></div>
+            <div class="m4-btns"><button type="button" class="m4-ghost" data-m4-action="prev">‹ 上一步</button><button type="button" class="m4-primary" data-m4-action="next">下一步 ›</button></div>
+          </div>
+        </div>
+
+        <!-- S5 结算规则与结算账户 -->
+        <div class="m4-step" data-step="S5">
+          <div class="m4-card">
+            <div class="m4-head"><span class="m4-code">S5</span><h3>结算规则与结算账户</h3></div>
+            <div class="m4-readonly">结算规则（只读）：以适用原规范为准，具体值【待确认】；本原型不填任何数字。</div>
+            <div id="m4-corporate" class="m4-field" hidden><span>对公账户字段</span><b>主体类型=企业时显示；判定条件与字段【待确认】</b></div>
+            <div class="m4-chip">合成夹具：OCR-SUCCESS-001 / OCR-BLURRY-002 / OCR-TIMEOUT-003 / OCR-CANCEL-004</div>
+            <div class="m4-field"><label for="m4-ocr-case">选择合成夹具</label>
+              <select id="m4-ocr-case">
+                <option value="OCR-SUCCESS-001">清晰（成功回填）</option>
+                <option value="OCR-BLURRY-002">不清晰（请重拍）</option>
+                <option value="OCR-TIMEOUT-003">超时（可重试）</option>
+                <option value="OCR-CANCEL-004">取消（静默无副作用）</option>
+              </select>
+            </div>
+            <button type="button" class="m4-upload" data-m4-action="card-upload">上传银行卡（唯一入口 · 合成）</button>
+            <div id="m4-ocr-feedback" class="m4-ocr-feedback">尚未选择合成图；卡图仅供 OCR、不存卡图、不上传业务存储。</div>
+            <div class="m4-field"><label for="m4-holder">持卡人</label><input id="m4-holder" type="text" placeholder="OCR 回填字段（schema【待确认】）"></div>
+            <div class="m4-field"><label for="m4-cardno">卡号</label><input id="m4-cardno" type="text" placeholder="OCR 回填字段（schema【待确认】）"></div>
+            <div class="m4-field"><label for="m4-bank">开户行</label><input id="m4-bank" type="text" placeholder="OCR 回填字段（schema【待确认】）"></div>
+            <button type="button" class="m4-ghost full" data-m4-action="card-check">确认核对回填字段</button>
+            <div class="m4-synth">合成资料示例：SYN-BANKCARD-0005 / SYNTHETIC-TEXT-0001（来自 OCR-SUCCESS-001，回填值标「合成」）。</div>
+            <div class="m4-interact">状态与交互：成功→可核对可改；不清晰→请重拍、不静默落库；超时→可重试、不重复提交；取消→静默无副作用。常驻「上传≠正式进件」「不存卡图」。</div>
+            <div class="m4-info" data-m4-info="S5"></div>
+            <div class="m4-error" data-m4-error="S5"></div>
+            <div class="m4-btns"><button type="button" class="m4-ghost" data-m4-action="prev">‹ 上一步</button><button type="button" class="m4-primary" data-m4-action="next">下一步 ›</button></div>
+          </div>
+        </div>
+
+        <!-- S6 预览与提交前核对 -->
+        <div class="m4-step" data-step="S6">
+          <div class="m4-card">
+            <div class="m4-head"><span class="m4-code">S6</span><h3>预览与提交前核对</h3></div>
+            <div class="m4-field"><span>核对范围</span><b>S1～S5 字段汇总（见下方）· 状态标识：待提交（原型模拟）</b></div>
+            <div class="m4-error" data-m4-error="S6"></div>
+            <div id="m4-summary" class="m4-summary"></div>
+            <div id="m4-errors" class="m4-error-list"></div>
+            <button type="button" class="m4-ghost full" data-m4-action="check-toggle">提交前核对（点击切换）</button>
+            <div class="m4-info" data-m4-info="S6"></div>
+            <div class="m4-synth">合成资料示例：以上汇总全部为 SYN-* 合成值，非真实证件 / 账户信息。</div>
+            <div class="m4-interact">状态与交互：字段可点「返回修改」就地回到对应步骤；有校验错误时列出且不推进；提交按钮禁用。</div>
+            <div class="m4-btns">
+              <button type="button" class="m4-ghost" data-m4-action="edit" data-edit-step="S1">改 S1</button>
+              <button type="button" class="m4-ghost" data-m4-action="edit" data-edit-step="S2">改 S2</button>
+              <button type="button" class="m4-ghost" data-m4-action="edit" data-edit-step="S3">改 S3</button>
+              <button type="button" class="m4-ghost" data-m4-action="edit" data-edit-step="S4">改 S4</button>
+              <button type="button" class="m4-ghost" data-m4-action="edit" data-edit-step="S5">改 S5</button>
+            </div>
+            <button type="button" class="m4-primary" data-m4-action="next">进入状态与回执（仅原型）›</button>
+            <button type="button" class="m4-primary disabled" disabled>提交（原型不提交 · 禁用）</button>
+            <div class="m4-btns"><button type="button" class="m4-ghost" data-m4-action="prev">‹ 上一步</button></div>
+          </div>
+        </div>
+
+        <!-- S7 状态与回执 -->
+        <div class="m4-step" data-step="S7">
+          <div class="m4-card">
+            <div class="m4-head"><span class="m4-code">S7</span><h3>状态与回执（回执未知停住）</h3></div>
+            <div class="m4-flow">
+              <span class="m4-node">草稿</span><span>→</span><span class="m4-node current">待提交</span><span>→</span><span class="m4-node">微信受理</span><span>→</span><span class="m4-node">签约</span><span>→</span><span class="m4-node">工作台可用</span>
+            </div>
+            <div class="m4-note">五态均为本原型仅模拟；后续状态仅展示，不触发真实受理或签约。</div>
+            <div class="m4-field"><span>核对进度</span><b>草稿 ✓ / 待提交 ✓ / 微信受理【待确认：真实受理凭证】 / 签约 — / 工作台可用 —</b></div>
+            <div class="m4-receipt">
+              <strong>回执未知：已停住 —— 不重复上传、不自动提交，请等待回执或人工核对</strong>
+              <span>合成示例：SYN-RECEIPT-UNKNOWN-0007（仅用于演示未知态）</span>
+            </div>
+            <button type="button" class="m4-upload disabled" disabled>上传资料（回执未知 · 禁用）</button>
+            <button type="button" class="m4-primary disabled" disabled>提交（回执未知 · 禁用）</button>
+            <div class="m4-quote">验收口径原文：图片上传≠正式进件；新申请目标3578需真实微信受理才算验收；历史2863不迁不重提不改旧收款。</div>
+            <div class="m4-field"><span>数字口径</span><b>【待确认：3578 / 2863 口径与真实微信受理凭证】</b></div>
+            <div class="m4-synth">合成资料示例：SYN-RECEIPT-UNKNOWN-0007；不解释数字、不迁移历史数据。</div>
+            <div class="m4-interact">状态与交互：未知态停住，禁用上传与提交；不显示自动重试 / 自动提交；判定规则【待确认：回执未知判定规则、会话有效期与超时阈值】。</div>
+            <div class="m4-error" data-m4-error="S7"></div>
+            <div class="m4-btns"><button type="button" class="m4-ghost" data-m4-action="prev">‹ 上一步</button><button type="button" class="m4-ghost" data-go="M0">返回工作台</button></div>
+          </div>
+        </div>
       </section>
 
       <!-- ============ M5 收款码展示 ============ -->

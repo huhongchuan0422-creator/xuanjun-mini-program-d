@@ -1,0 +1,19 @@
+# 临时验证目录（本地 CDP 点击脚本 + Edge 浏览器 profile，含缓存，禁止公开）
+.verify-tmp/
+**/profile/
+**/prof/
+**/p2/
+**/p3/
+
+# 浏览器与系统临时文件
+*.log
+.DS_Store
+Thumbs.db
+
+# 密钥与凭据（防误提交，本工程无此类文件）
+.env
+.env.*
+*.pem
+*.p12
+*.key
+*credential*

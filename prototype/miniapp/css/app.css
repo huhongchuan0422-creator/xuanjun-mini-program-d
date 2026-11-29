@@ -294,6 +294,119 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ===== M4 入驻资料流程 S0~S7（合成演示） ===== */
+[hidden] { display: none !important; }
+.m4-demo-banner {
+  background: #fff4d9; color: #8a5a0e; border: 1px solid #f0dcb0;
+  border-radius: 10px; padding: 8px 10px; font-size: 10px; font-weight: 600;
+  text-align: center; line-height: 1.5; margin-bottom: 10px;
+}
+.m4-stepper { display: flex; gap: 3px; margin-bottom: 10px; }
+.m4-stepper button {
+  flex: 1; border: 1px solid var(--line); background: #fff; color: var(--muted);
+  border-radius: 7px; padding: 7px 0; font-size: 10px; font-weight: 600;
+}
+.m4-stepper button.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.m4-persist {
+  background: #f0f4f7; border-left: 3px solid #7d93a3; border-radius: 0 8px 8px 0;
+  padding: 8px 10px; font-size: 10px; color: #46606f; line-height: 1.6; margin-bottom: 12px;
+}
+.m4-persist div + div { margin-top: 3px; }
+.m4-step { display: none; }
+.m4-step.active { display: block; animation: fade .18s ease; }
+.m4-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px; margin-bottom: 12px;
+}
+.m4-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.m4-head h3 { margin: 0; font-size: 14px; }
+.m4-code {
+  background: var(--brand-soft); color: var(--brand-deep); border-radius: 6px;
+  padding: 3px 7px; font-size: 10px; font-weight: 700;
+}
+.m4-field { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.m4-field > span, .m4-field > label { flex: 0 0 92px; font-size: 11px; color: var(--muted); }
+.m4-field > b { flex: 1; font-size: 11px; font-weight: 500; line-height: 1.5; }
+.m4-field input, .m4-field select, .m4-field textarea {
+  flex: 1; min-width: 0; border: 1px solid #dfe3e7; border-radius: 7px;
+  padding: 7px 8px; font-size: 11px; background: #fff; color: var(--text); resize: vertical;
+}
+.m4-chip {
+  display: inline-block; font-size: 10px; color: var(--warn); background: var(--warn-bg);
+  border: 1px dashed #eed7a6; border-radius: 6px; padding: 4px 7px; margin: 3px 4px 6px 0;
+}
+.m4-chips { margin: 2px 0 6px; }
+.m4-synth {
+  background: var(--warn-bg); border: 1px dashed #eed7a6; border-radius: 8px;
+  padding: 8px 10px; font-size: 10px; color: var(--warn); line-height: 1.6; margin: 8px 0;
+}
+.m4-interact {
+  background: #f4f7fa; border-radius: 8px; padding: 8px 10px;
+  font-size: 10px; color: #5b6c7a; line-height: 1.65; margin: 8px 0;
+}
+.m4-info, .m4-error { display: none; font-size: 10px; line-height: 1.6; border-radius: 7px; padding: 7px 9px; margin-bottom: 8px; }
+.m4-info.show { display: block; background: var(--brand-soft); color: var(--brand-deep); }
+.m4-info.warn { background: var(--warn-bg); color: var(--warn); }
+.m4-error.show { display: block; background: #fff0ee; color: #b23b2e; border: 1px solid #f4cfc8; }
+.m4-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.m4-primary, .m4-ghost, .m4-upload {
+  border-radius: 8px; padding: 8px 12px; font-size: 11px; font-weight: 600;
+}
+.m4-primary { border: 1px solid var(--brand); background: var(--brand); color: #fff; }
+.m4-ghost { border: 1px solid var(--line); background: #fff; color: var(--brand-deep); }
+.m4-upload {
+  display: block; width: 100%; border: 1px dashed var(--brand); color: var(--brand-deep);
+  background: var(--brand-soft); margin: 8px 0;
+}
+.m4-ghost.full { display: block; width: 100%; margin: 5px 0; }
+.m4-primary.disabled, .m4-upload.disabled {
+  display: block; width: 100%; margin-top: 8px; opacity: .55;
+  background: #eef0f2; border-color: #dfe3e7; color: var(--muted); cursor: not-allowed;
+}
+.m4-slot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border: 1px dashed #d8dce0; border-radius: 9px; background: #fafbfc;
+  padding: 10px; font-size: 11px; margin: 7px 0 4px;
+}
+.m4-slot .slot-state { font-size: 10px; color: var(--muted); }
+.m4-slot.done { border-style: solid; border-color: #b8dfc9; background: var(--brand-soft); }
+.m4-slot.done .slot-state { color: var(--brand-deep); font-weight: 600; }
+.m4-radio { font-size: 11px; padding: 7px 0; }
+.m4-radio label { display: flex; align-items: center; gap: 7px; }
+.m4-note, .m4-readonly {
+  font-size: 10px; line-height: 1.65; color: #5b6c7a;
+  background: #f7f9fb; border-radius: 8px; padding: 8px 10px; margin: 7px 0;
+}
+.m4-ocr-feedback {
+  font-size: 10px; line-height: 1.6; border-radius: 8px; padding: 8px 10px;
+  background: #f2f4f6; color: var(--muted); margin: 8px 0;
+}
+.m4-ocr-feedback.ok { background: var(--brand-soft); color: var(--brand-deep); }
+.m4-ocr-feedback.warn { background: var(--warn-bg); color: var(--warn); }
+.m4-ocr-feedback.neutral { background: #f2f4f6; color: var(--muted); }
+.m4-summary { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 10px; }
+.m4-sum-row { display: flex; gap: 8px; padding: 7px 9px; border-bottom: 1px solid #f0f2f5; font-size: 10px; }
+.m4-sum-row:last-child { border-bottom: 0; }
+.m4-sum-row span { flex: 0 0 94px; color: var(--muted); }
+.m4-sum-row b { flex: 1; font-weight: 500; line-height: 1.5; word-break: break-all; }
+.m4-error-list { font-size: 10px; line-height: 1.7; margin: 8px 0; }
+.m4-err-title { color: #b23b2e; font-weight: 600; }
+.m4-err-item { color: #b23b2e; background: #fff4f2; border-radius: 6px; padding: 5px 8px; margin-top: 4px; }
+.m4-ok { color: var(--brand-deep); background: var(--brand-soft); border-radius: 6px; padding: 7px 9px; }
+.m4-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); margin-bottom: 8px; }
+.m4-node { border-radius: 6px; background: #f2f3f5; padding: 5px 7px; }
+.m4-node.current { background: var(--brand-soft); color: var(--brand-deep); font-weight: 700; }
+.m4-receipt {
+  background: #fff0ee; border: 1px solid #f0c9c1; border-left: 4px solid #b23b2e;
+  border-radius: 8px; padding: 10px; margin: 10px 0;
+}
+.m4-receipt strong { display: block; font-size: 11px; color: #b23b2e; line-height: 1.6; }
+.m4-receipt span { display: block; font-size: 10px; color: #8a5a52; margin-top: 5px; }
+.m4-quote {
+  background: #fffdf7; border: 1px solid #f0e3c2; border-radius: 8px;
+  padding: 9px 10px; font-size: 10px; line-height: 1.7; color: var(--warn); margin: 9px 0;
+}
+
 @media (max-width: 860px) {
   .stage { flex-direction: column; align-items: center; gap: 18px; }
   .index-panel { width: 375px; flex-basis: auto; max-width: 100%; }
