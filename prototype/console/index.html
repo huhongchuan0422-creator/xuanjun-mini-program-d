@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D版原型 · PC 运营后台</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="proto-banner">D版原型 · 供胡洪川确认 · 非真实交易 / 非真实发布</div>
+
+<div class="shell">
+  <!-- 侧边导航 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">玄</div>
+      <div class="brand-text"><strong>玄钧云汇</strong><span>D版运营后台</span></div>
+    </div>
+
+    <div class="side-label">平台运营页面</div>
+    <nav class="side-nav" aria-label="后台页面导航">
+      <button type="button" class="side-item active" data-view="P1"><span class="side-code">P1</span><span>平台首页 / 概览</span></button>
+      <button type="button" class="side-item" data-view="P2"><span class="side-code">P2</span><span>商家管理</span></button>
+      <button type="button" class="side-item" data-view="P3"><span class="side-code">P3</span><span>店铺与商品审核</span></button>
+      <button type="button" class="side-item" data-view="P4"><span class="side-code">P4</span><span>入驻核对</span></button>
+      <button type="button" class="side-item" data-view="P5"><span class="side-code">P5</span><span>场景 / 行业 / 结算规则</span></button>
+      <button type="button" class="side-item" data-view="P6"><span class="side-code">P6</span><span>广告配置</span></button>
+      <button type="button" class="side-item" data-view="P7"><span class="side-code">P7</span><span>收款与交易只读核对</span></button>
+      <button type="button" class="side-item" data-view="P8"><span class="side-code">P8</span><span>审计日志</span></button>
+    </nav>
+
+    <div class="side-foot">
+      <div>PC 端仅平台运营 / 平台管理员</div>
+      <div>无商家工作台入口</div>
+    </div>
+  </aside>
+
+  <!-- 主内容 -->
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">
+        <span class="crumb-root">玄钧云汇</span>
+        <span class="crumb-sep">/</span>
+        <strong id="crumbTitle">平台首页 / 概览</strong>
+        <span class="tag">D版原型</span>
+      </div>
+      <div class="identity">
+        <span class="identity-label">当前身份</span>
+        <div class="segmented" role="group" aria-label="身份视角">
+          <button type="button" class="seg active" data-role="ops">平台运营</button>
+          <button type="button" class="seg" data-role="admin">平台管理员</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ============ P1 平台首页 / 概览 ============ -->
+      <section class="view active" data-view="P1">
+        <div class="view-head">
+          <div><h2>平台首页 / 概览</h2><p>本轮必须有 · 可进入页面框架</p></div>
+          <span class="pill pill-gray">框架占位</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><span>指标字段 1</span><strong>--</strong><small>【待确认：概览指标字段】</small></div>
+          <div class="stat-card"><span>指标字段 2</span><strong>--</strong><small>【待确认：概览指标字段】</small></div>
+          <div class="stat-card"><span>指标字段 3</span><strong>--</strong><small>【待确认：概览指标字段】</small></div>
+          <div class="stat-card"><span>指标字段 4</span><strong>--</strong><small>【待确认：概览指标字段】</small></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>常用入口</h3><span class="muted">点击可进入对应页面</span></div>
+          <div class="shortcut-grid">
+            <button type="button" data-view="P2">商家管理 <span>›</span></button>
+            <button type="button" data-view="P3">店铺与商品审核 <span>›</span></button>
+            <button type="button" data-view="P7">收款与交易只读核对 <span>›</span></button>
+            <button type="button" data-view="P8">审计日志 <span>›</span></button>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>页面说明</strong>
+          <p>本页为运营页面框架，指标字段与数值均为占位；不输出任何业务结论。</p>
+        </div>
+      </section>
+
+      <!-- ============ P2 商家管理（重点页） ============ -->
+      <section class="view" data-view="P2">
+        <div class="view-head">
+          <div><h2>商家管理</h2><p>平台管理商家 · 列表 / 状态 / 审核入口</p></div>
+          <span class="pill pill-primary">本轮必须有 · 重点页</span>
+        </div>
+
+        <div class="role-note" id="roleNote">当前身份：平台运营 · 查看 / 审核【待确认：运营权限矩阵】</div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>商家列表</h3>
+            <span class="muted">字段与状态枚举【待确认】</span>
+          </div>
+          <table class="table">
+            <thead>
+              <tr><th>商家标识</th><th>商家名称</th><th>展示状态</th><th>核对进度</th><th class="align-right">操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>AXSC-001</code></td>
+                <td>蜜柚店 <span class="tag">合成展示</span></td>
+                <td><span class="status status-draft">draft（本地语义）</span></td>
+                <td class="muted">【待确认】</td>
+                <td class="align-right"><button type="button" class="link-btn" data-view="P3">审核入口 ›</button></td>
+              </tr>
+              <tr>
+                <td><code>--</code></td>
+                <td>商家占位 02</td>
+                <td><span class="status status-draft">【待确认：状态枚举】</span></td>
+                <td class="muted">【待确认】</td>
+                <td class="align-right"><button type="button" class="link-btn" data-view="P3">审核入口 ›</button></td>
+              </tr>
+              <tr>
+                <td><code>--</code></td>
+                <td>商家占位 03</td>
+                <td><span class="status status-draft">【待确认：状态枚举】</span></td>
+                <td class="muted">【待确认】</td>
+                <td class="align-right"><button type="button" class="link-btn" data-view="P3">审核入口 ›</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="panel-foot">列表数据为合成占位，不代表真实商家；不提供商家编辑入口。</div>
+        </div>
+
+        <div class="notice">
+          <strong>端职责边界</strong>
+          <p>店铺 / 商品 / 展示状态由商家在小程序工作台自维护；PC 仅做平台管理（列表、状态、审核入口），不代商家编辑。</p>
+        </div>
+      </section>
+
+      <!-- ============ P3 店铺与商品审核 ============ -->
+      <section class="view" data-view="P3">
+        <div class="view-head">
+          <div><h2>店铺与商品审核</h2><p>待审列表 + 通过 / 驳回占位按钮</p></div>
+          <span class="pill pill-gray">框架占位</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>待审列表</h3><span class="muted">审核字段与动作【待确认】</span></div>
+          <table class="table">
+            <thead>
+              <tr><th>提交类型</th><th>关联标识</th><th>提交内容</th><th>状态</th><th class="align-right">操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>店铺信息</td><td><code>AXSC-001</code></td>
+                <td class="muted">【待确认：提交字段】</td><td><span class="status status-pending">待审核（占位）</span></td>
+                <td class="align-right">
+                  <button type="button" class="mini-btn" data-toast="通过动作：原型占位，动作待确认">通过</button>
+                  <button type="button" class="mini-btn ghost" data-toast="驳回动作：原型占位，动作待确认">驳回</button>
+                </td>
+              </tr>
+              <tr>
+                <td>商品 / 图文</td><td><code>SYN-P001</code></td>
+                <td class="muted">【待确认：提交字段】</td><td><span class="status status-pending">待审核（占位）</span></td>
+                <td class="align-right">
+                  <button type="button" class="mini-btn" data-toast="通过动作：原型占位，动作待确认">通过</button>
+                  <button type="button" class="mini-btn ghost" data-toast="驳回动作：原型占位，动作待确认">驳回</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="panel-foot">SYN-P001 为合成占位商品 ID；审核 ≠ 代商家编辑。</div>
+        </div>
+      </section>
+
+      <!-- ============ P4 入驻核对 ============ -->
+      <section class="view" data-view="P4">
+        <div class="view-head">
+          <div><h2>入驻核对</h2><p>入驻申请核对 · 核对进度</p></div>
+          <span class="pill pill-gray">框架占位</span>
+        </div>
+
+        <div class="quote-box">
+          <strong>原文口径保留</strong>
+          <p>验收口径：图片上传≠正式进件；新申请目标3578需真实微信受理；历史2863不迁不重提不改旧收款。</p>
+          <span>【待确认：3578 / 2863 口径与真实微信受理凭证】</span>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>核对框架</h3><span class="muted">字段清单【待确认】</span></div>
+          <div class="field-grid">
+            <div class="field"><span>主体信息</span><b>--</b></div>
+            <div class="field"><span>经营场景</span><b>--</b></div>
+            <div class="field"><span>行业 / 结算规则</span><b>--</b></div>
+            <div class="field"><span>核对进度</span><b>--</b></div>
+          </div>
+        </div>
+        <div class="notice"><strong>本轮边界</strong><p>只保留原文口径与框架，不解释、不迁移、不重建历史数据。</p></div>
+      </section>
+
+      <!-- ============ P5 场景 / 行业 / 结算规则 ============ -->
+      <section class="view" data-view="P5">
+        <div class="view-head">
+          <div><h2>场景 / 行业 / 结算规则</h2><p>配置与展示框架</p></div>
+          <span class="pill pill-gray">框架占位</span>
+        </div>
+        <div class="three-grid">
+          <div class="panel mini-panel"><h3>经营场景</h3><p class="muted">场景字段【待确认】</p><div class="sk-line"></div><div class="sk-line short"></div></div>
+          <div class="panel mini-panel"><h3>行业</h3><p class="muted">行业字段【待确认】</p><div class="sk-line"></div><div class="sk-line short"></div></div>
+          <div class="panel mini-panel"><h3>结算规则</h3><p class="muted">规则字段【待确认】</p><div class="sk-line"></div><div class="sk-line short"></div></div>
+        </div>
+        <div class="notice"><strong>本轮边界</strong><p>本页仅呈现结构占位，不定义任何真实结算参数或费率。</p></div>
+      </section>
+
+      <!-- ============ P6 广告配置 ============ -->
+      <section class="view" data-view="P6">
+        <div class="view-head">
+          <div><h2>广告配置</h2><p>扫码金额支付页广告配置 · 分阶段保留</p></div>
+          <span class="pill pill-gray">框架占位</span>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>配置结构</h3><span class="muted">广告字段【待确认】</span></div>
+          <div class="field-grid">
+            <div class="field"><span>投放位置</span><b>--</b></div>
+            <div class="field"><span>素材字段</span><b>--</b></div>
+            <div class="field"><span>展示规则</span><b>--</b></div>
+            <div class="field"><span>生效范围</span><b>--</b></div>
+          </div>
+        </div>
+        <div class="notice"><strong>本轮边界</strong><p>不上传真实素材、不配置真实投放、不产生任何线上发布动作。</p></div>
+      </section>
+
+      <!-- ============ P7 收款与交易只读核对 ============ -->
+      <section class="view" data-view="P7">
+        <div class="view-head">
+          <div><h2>收款与交易只读核对</h2><p>只读核对占位 · 不输出业务结论</p></div>
+          <span class="pill pill-warn">只读 · 分阶段</span>
+        </div>
+        <div class="readonly-banner">只读视图：本页不提供编辑、发起收款或交易操作入口。</div>
+        <div class="panel">
+          <div class="panel-head"><h3>核对占位</h3><span class="muted">字段与数据【待确认】</span></div>
+          <table class="table">
+            <thead><tr><th>记录标识</th><th>金额</th><th>状态</th><th>核对结果</th></tr></thead>
+            <tbody>
+              <tr><td><code>--</code></td><td>--</td><td class="muted">【待确认】</td><td class="muted">只读占位</td></tr>
+              <tr><td><code>--</code></td><td>--</td><td class="muted">【待确认】</td><td class="muted">只读占位</td></tr>
+              <tr><td><code>--</code></td><td>--</td><td class="muted">【待确认】</td><td class="muted">只读占位</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="notice"><strong>本轮边界</strong><p>不做真实支付、金额校验或幂等处理；本页不含任何交易入口。</p></div>
+      </section>
+
+      <!-- ============ P8 审计日志 ============ -->
+      <section class="view" data-view="P8">
+        <div class="view-head">
+          <div><h2>审计日志</h2><p>动作 / 字段白名单 / 角色 / 打码 IP</p></div>
+          <span class="pill pill-gray">本轮必须有</span>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>日志示例（脱敏）</h3><span class="muted">时间字段为占位</span></div>
+          <table class="table">
+            <thead><tr><th>时间</th><th>动作</th><th>字段白名单</th><th>角色</th><th>IP</th></tr></thead>
+            <tbody>
+              <tr><td class="muted">----/--/-- --:--</td><td>查看商家列表</td><td>商家标识 / 展示状态</td><td>平台运营</td><td><code>192.168.*.*</code></td></tr>
+              <tr><td class="muted">----/--/-- --:--</td><td>进入待审列表</td><td>提交类型 / 关联标识</td><td>平台管理员</td><td><code>10.20.*.*</code></td></tr>
+              <tr><td class="muted">----/--/-- --:--</td><td>查看只读核对</td><td>记录标识（脱敏）</td><td>平台运营</td><td><code>172.16.*.*</code></td></tr>
+            </tbody>
+          </table>
+          <div class="panel-foot">示例不含手机号原文、原图、密钥或任何凭据；白名单字段以【待确认：字段白名单】为准。</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="corner-badge">D版原型·供确认·非真实交易</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

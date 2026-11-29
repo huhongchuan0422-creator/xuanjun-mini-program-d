@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D版原型 · 微信小程序 · 蜜柚店</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- 固定标注：交付原型身份 -->
+<div class="proto-banner">D版原型 · 供胡洪川确认 · 非真实交易 / 非真实发布</div>
+
+<div class="stage">
+
+  <!-- 手机外框：375px 模拟小程序视口 -->
+  <div class="phone">
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <span class="status-icons" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+
+    <header class="nav-bar">
+      <button type="button" class="nav-back" id="navBack" hidden>‹ 返回</button>
+      <h1 class="nav-title" id="navTitle">蜜柚店</h1>
+      <span class="nav-caps" aria-hidden="true">···</span>
+    </header>
+
+    <main class="viewport" id="viewport">
+
+      <!-- ============ U1 首页 ============ -->
+      <section class="page active" data-page="U1">
+        <div class="hero">
+          <img src="assets/pomelo-hero.png" alt="柚子头图（复用基线素材）">
+          <div class="hero-mask">
+            <div class="hero-store">蜜柚店</div>
+            <div class="hero-sub">storeId：AXSC-001 · 合成展示</div>
+          </div>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-notice">仅展示／不支持在线下单</span>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>展示商品</h3>
+            <span class="tag tag-gray">合成占位</span>
+          </div>
+          <button type="button" class="product-row clickable" data-go="U3">
+            <span class="product-thumb"><img src="assets/pomelo-hero.png" alt="商品图占位"></span>
+            <span class="product-info">
+              <span class="product-name">柚子商品 · 名称【待确认】</span>
+              <span class="product-id">productId：SYN-P001</span>
+              <span class="product-price">¥ -- <em>价格合成占位【待确认】</em></span>
+              <span class="product-stock">库存：-- 合成占位【待确认】</span>
+            </span>
+          </button>
+        </div>
+
+        <button type="button" class="love-card" data-go="U3">
+          <span class="love-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 20.5 3.9 12.6a4.9 4.9 0 0 1 6.9-7l1.2 1.2 1.2-1.2a4.9 4.9 0 1 1 6.9 7z" fill="currentColor"/></svg>
+          </span>
+          <span class="love-text">
+            <strong>爱心商城 · 柚子专区</strong>
+            <small>点击进入详情 · 同一商家同一商品</small>
+          </span>
+          <span class="chevron" aria-hidden="true">›</span>
+        </button>
+
+        <p class="page-hint">本页商品、价格、库存均为合成占位；全程仅展示，不提供下单与支付入口。</p>
+      </section>
+
+      <!-- ============ U2 推荐页 ============ -->
+      <section class="page" data-page="U2">
+        <div class="page-title">
+          <h2>为你推荐</h2>
+          <p>当前公开预览仅 AXSC-001 一店</p>
+        </div>
+
+        <div class="section-label">推荐展示</div>
+        <button type="button" class="reco-card clickable" data-go="U3">
+          <img class="reco-img" src="assets/pomelo-hero.png" alt="柚子头图（复用基线素材）">
+          <span class="reco-body">
+            <span class="reco-store">蜜柚店 <em class="tag tag-gray">AXSC-001</em></span>
+            <span class="reco-name">柚子商品 · 名称【待确认】</span>
+            <span class="reco-id">productId：SYN-P001（合成占位）</span>
+            <span class="reco-price">¥ -- <em>价格合成占位【待确认】</em></span>
+            <span class="reco-stock">库存：-- 合成占位【待确认】</span>
+          </span>
+        </button>
+
+        <div class="notice-box">
+          <strong>同一展示目标</strong>
+          <p>本页卡片与首页爱心商城卡片指向同一详情：storeId=AXSC-001 / productId=SYN-P001。</p>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge badge-notice">仅展示／不支持在线下单</span>
+        </div>
+      </section>
+
+      <!-- ============ U3 店铺详情 ============ -->
+      <section class="page" data-page="U3">
+        <div class="detail-hero">
+          <img src="assets/pomelo-hero.png" alt="柚子头图（复用基线素材）">
+        </div>
+
+        <div class="detail-head">
+          <h2>柚子商品 · 名称【待确认】</h2>
+          <div class="detail-id">storeId：AXSC-001　|　productId：SYN-P001（合成占位）</div>
+          <div class="detail-price">¥ -- <em>价格合成占位【待确认】</em></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>规格</h3><span class="tag tag-gray">仅展示</span></div>
+          <div class="spec-chips">
+            <span class="spec-chip">规格字段【待确认】</span>
+            <span class="spec-chip">不作为购买选项</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>图文详情</h3><span class="tag tag-gray">占位</span></div>
+          <div class="skeleton-block"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-block small"></div>
+          <p class="placeholder-note">图文内容【待确认：真实素材与字段】</p>
+        </div>
+
+        <div class="notice-box notice-strong">
+          <strong>仅展示，不支持下单</strong>
+          <p>本页无购物车、无下单入口、无支付入口；所有数据为合成占位。</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>商家信息</h3></div>
+          <div class="info-row"><span>店铺名称</span><span>蜜柚店</span></div>
+          <div class="info-row"><span>店铺标识</span><span>AXSC-001</span></div>
+          <div class="info-row"><span>更多字段</span><span class="muted">【待确认】</span></div>
+        </div>
+      </section>
+
+      <!-- ============ U4 我的 ============ -->
+      <section class="page" data-page="U4">
+        <div class="mine-head">
+          <h2>我的</h2>
+          <p>身份态仅展示，不索取手机号、不强制授权</p>
+        </div>
+
+        <div class="state-card">
+          <div class="state-title">未授权态</div>
+          <div class="state-body">
+            <img class="avatar" src="assets/avatar-placeholder.png" alt="未授权头像占位">
+            <div>
+              <div class="state-name">微信用户（占位）</div>
+              <div class="state-desc">访客可直接浏览公开展示内容</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="state-card">
+          <div class="state-title">已授权态 <span class="tag tag-gray">原型示意</span></div>
+          <div class="state-body">
+            <span class="avatar avatar-authorized" aria-label="已授权微信头像占位">授</span>
+            <div>
+              <div class="state-name">已授权微信头像</div>
+              <div class="state-desc">头像为示意占位，不读取真实用户信息</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="expired-card">
+          <div class="expired-head">过期态 <span class="tag tag-warn">可见占位</span></div>
+          <p>会话过期时的页面表现预留；判定规则【待确认：会话有效期与过期判定规则】。</p>
+        </div>
+
+        <button type="button" class="workbench-entry" data-go="M0">
+          <span class="wb-icon" aria-hidden="true">▦</span>
+          <span class="wb-text">
+            <strong>商家工作台入口</strong>
+            <small>分阶段占位 · 仅自己店铺</small>
+          </span>
+          <span class="chevron" aria-hidden="true">›</span>
+        </button>
+
+        <button type="button" class="text-btn" data-toast="退出动作：原型占位，不执行真实会话操作">退出</button>
+        <p class="page-hint">本页无手机号输入、无强制授权拦截。</p>
+      </section>
+
+      <!-- ============ M0 商家工作台 ============ -->
+      <section class="page" data-page="M0">
+        <div class="page-title">
+          <h2>商家工作台</h2>
+          <p>小程序内 · 仅自己店铺 · 框架占位</p>
+        </div>
+        <div class="notice-box">
+          <strong>框架说明</strong>
+          <p>入口位置与商家身份识别方式【待确认】；以下 M1～M5 均为分阶段占位，字段与交互待确认。</p>
+        </div>
+        <div class="menu-grid">
+          <button type="button" class="menu-item" data-go="M1"><span class="menu-code">M1</span><strong>我的店铺</strong><small>分阶段占位</small></button>
+          <button type="button" class="menu-item" data-go="M2"><span class="menu-code">M2</span><strong>商品 / 图文</strong><small>分阶段占位</small></button>
+          <button type="button" class="menu-item" data-go="M3"><span class="menu-code">M3</span><strong>展示状态</strong><small>分阶段占位</small></button>
+          <button type="button" class="menu-item" data-go="M4"><span class="menu-code">M4</span><strong>入驻申请</strong><small>分阶段占位</small></button>
+          <button type="button" class="menu-item" data-go="M5"><span class="menu-code">M5</span><strong>收款码展示</strong><small>分阶段占位</small></button>
+        </div>
+        <p class="page-hint">本工作台不出现在 PC 端；PC 端仅保留平台管理商家能力。</p>
+      </section>
+
+      <!-- ============ M1 我的店铺 ============ -->
+      <section class="page" data-page="M1">
+        <div class="page-title"><h2>M1 · 我的店铺</h2><p>分阶段占位 · 待确认字段</p></div>
+        <div class="skeleton-card">
+          <div class="sk-label">商铺展示名（独立可改）<span class="tag tag-gray">待确认</span></div>
+          <div class="skeleton-input"></div>
+          <div class="sk-label">店铺简介</div>
+          <div class="skeleton-input tall"></div>
+          <div class="sk-label">头图路径</div>
+          <div class="skeleton-upload">图片上传占位 · 不输出真实素材</div>
+        </div>
+        <p class="page-hint">仅展示自己的店铺；字段边界【待确认：展示名独立可改的边界】。</p>
+      </section>
+
+      <!-- ============ M2 商品 / 图文 ============ -->
+      <section class="page" data-page="M2">
+        <div class="page-title"><h2>M2 · 商品 / 图文</h2><p>分阶段占位 · 待确认字段</p></div>
+        <div class="skeleton-card">
+          <div class="sk-label">商品条目</div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="sk-label">规格结构</div>
+          <div class="skeleton-input"></div>
+          <div class="sk-label">图文素材</div>
+          <div class="skeleton-upload">图文占位 · 不输出真实素材</div>
+        </div>
+        <p class="page-hint">结构与字段【待确认：规格与图文数据结构】。</p>
+      </section>
+
+      <!-- ============ M3 展示状态 ============ -->
+      <section class="page" data-page="M3">
+        <div class="page-title"><h2>M3 · 展示状态</h2><p>分阶段占位 · 待确认字段</p></div>
+        <div class="notice-box">
+          <strong>本地语义</strong>
+          <p>draft（草稿）→ published（已发布）为本地语义，非真实线上发布。</p>
+        </div>
+        <div class="status-flow">
+          <span class="flow-node draft">draft</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node published">published</span>
+        </div>
+        <p class="page-hint">前端展示状态读取口径【待确认】；本原型不触发任何发布动作。</p>
+      </section>
+
+      <!-- ============ M4 入驻申请 ============ -->
+      <section class="page" data-page="M4">
+        <div class="page-title"><h2>M4 · 入驻申请</h2><p>分阶段占位 · 待确认字段</p></div>
+        <div class="notice-box">
+          <strong>原文口径保留</strong>
+          <p>执照 / 主体 / 法人 / 身份证正反 / 经营场景 / 行业 / 结算规则 / 结算账户；草稿、自动回填、核对进度。</p>
+        </div>
+        <div class="skeleton-card">
+          <div class="sk-label">申请进度</div>
+          <div class="skeleton-row"></div>
+          <div class="sk-label">材料项（占位）</div>
+          <div class="skeleton-upload">材料占位 · 不上传真实证件</div>
+        </div>
+        <p class="page-hint">状态机与回填规则【待确认】；3578 / 2863 口径见 PC 原型 P4。</p>
+      </section>
+
+      <!-- ============ M5 收款码展示 ============ -->
+      <section class="page" data-page="M5">
+        <div class="page-title"><h2>M5 · 收款码展示</h2><p>分阶段占位 · 待确认字段</p></div>
+        <div class="qr-placeholder">
+          <div class="qr-grid" aria-hidden="true"></div>
+          <span>收款码占位</span>
+        </div>
+        <div class="notice-box notice-strong">
+          <strong>隔离预览</strong>
+          <p>不做真实支付、金额校验或幂等处理；展示范围与格式【待确认】。</p>
+        </div>
+        <p class="page-hint">本页无任何可发起交易的入口。</p>
+      </section>
+
+    </main>
+
+    <!-- 底部 Tab -->
+    <nav class="tabbar" id="tabbar" aria-label="底部导航">
+      <button type="button" class="tab active" data-tab="U1">
+        <span class="tab-ico" aria-hidden="true">⌂</span><span>首页</span>
+      </button>
+      <button type="button" class="tab" data-tab="U2">
+        <span class="tab-ico" aria-hidden="true">✧</span><span>推荐</span>
+      </button>
+      <button type="button" class="tab" data-tab="U4">
+        <span class="tab-ico" aria-hidden="true">○</span><span>我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 原型页面索引（仅用于逐页确认，不属于小程序界面） -->
+  <aside class="index-panel">
+    <h3>原型页面索引</h3>
+    <p class="index-sub">共 10 页 · 点击可直接跳转</p>
+    <div class="index-group">
+      <div class="index-label">用户侧 · 本轮必须有</div>
+      <button type="button" data-go="U1">U1　首页</button>
+      <button type="button" data-go="U2">U2　推荐页</button>
+      <button type="button" data-go="U3">U3　店铺详情</button>
+      <button type="button" data-go="U4">U4　我的</button>
+    </div>
+    <div class="index-group">
+      <div class="index-label">商家工作台 · 分阶段占位</div>
+      <button type="button" data-go="M0">M0　工作台入口</button>
+      <button type="button" data-go="M1">M1　我的店铺</button>
+      <button type="button" data-go="M2">M2　商品 / 图文</button>
+      <button type="button" data-go="M3">M3　展示状态</button>
+      <button type="button" data-go="M4">M4　入驻申请</button>
+      <button type="button" data-go="M5">M5　收款码展示</button>
+    </div>
+    <div class="index-foot">页面编号依 D-04 定义；详情不入 Tab。</div>
+  </aside>
+
+</div>
+
+<div class="corner-badge">D版原型·供确认·非真实交易</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
