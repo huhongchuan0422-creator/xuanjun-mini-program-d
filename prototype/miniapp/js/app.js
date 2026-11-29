@@ -3,7 +3,7 @@
   'use strict';
 
   var PAGES = {
-    U1: { title: '蜜柚店', tab: 'U1' },
+    U1: { title: '拾陆生活', tab: 'U1' },
     U2: { title: '推荐', tab: 'U2' },
     U3: { title: '商品详情', tab: null },
     U4: { title: '我的', tab: 'U4' },
