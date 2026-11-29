@@ -96,6 +96,56 @@ async function stopChild(child) {
       + ' price=' + (home.json && home.json.data && home.json.data.product && home.json.data.product.price)
       + ' stock=' + (home.json && home.json.data && home.json.data.product && home.json.data.product.stock));
 
+    // ---- 2.1b 前端合入/回退安全（直接执行纯模块 seed.js，非走查）----
+    let seedMod = null;
+    try { seedMod = require(path.join(ROOT, 'miniprogram', 'utils', 'seed.js')); } catch (e) {}
+    if (!seedMod || typeof seedMod.applyRemoteDisplay !== 'function') {
+      check('MRG-00', 'seed.applyRemoteDisplay 可加载', false, '无法 require 或缺少函数：' + (e && e.message));
+    } else {
+      const base = seedMod.getSeedStore();
+      // 用真实 API 响应作为 remote 载荷
+      const merged = seedMod.applyRemoteDisplay(home.json, base);
+      const idKept = merged.storeId === 'AXSC-001' && merged.product.id === 'SYN-P001';
+      const priceKept = merged.product.price === 'SYN' && merged.product.stock === 'SYN';
+      const textMerged = merged.product.priceText === home.json.data.product.priceText
+        && merged.product.stockText === home.json.data.product.stockText
+        && merged.product.title === home.json.data.product.name
+        && merged.storeName === home.json.data.store.storeName;
+      check('MRG-01', 'remote 有值：合入文案但 ID/合成价不被污染',
+        idKept && priceKept && textMerged,
+        'ID保持=' + idKept + ' 合成价保持=' + priceKept + ' 文案合入=' + textMerged
+        + '；合入后 priceText=' + merged.product.priceText + ' price=' + merged.product.price);
+
+      // 恶意/越界载荷尝试篡改 ID 与价格，必须被忽略
+      const evil = {
+        success: true,
+        data: {
+          displayStatus: 'published',
+          store: { storeId: 'OTHER-001', storeName: 'evil-store', description: 'evil-desc' },
+          product: { productId: 'REAL-999', name: 'evil-name', price: 99999, stock: 888,
+            priceText: '¥99999 真实价', stockText: '现货888' }
+        }
+      };
+      const evilMerged = seedMod.applyRemoteDisplay(evil, base);
+      check('MRG-02', '恶意载荷无法污染 ID/真实价格',
+        evilMerged.storeId === 'AXSC-001' && evilMerged.product.id === 'SYN-P001'
+        && evilMerged.product.price === 'SYN' && evilMerged.product.stock === 'SYN',
+        'storeId=' + evilMerged.storeId + ' product.id=' + evilMerged.product.id
+        + ' price=' + evilMerged.product.price + ' stock=' + evilMerged.product.stock
+        + '（文案可更新：storeName=' + evilMerged.storeName + '）');
+
+      // null / 失败 / 结构缺失 → 原样返回 seed
+      const casesNull = [null, undefined, {}, { success: false, data: {} },
+        { success: true, data: null }, { success: true, data: { store: {} } }];
+      const allFallback = casesNull.every((p) => {
+        const m = seedMod.applyRemoteDisplay(p, base);
+        return m === base || (m.storeId === base.storeId && m.product.id === base.product.id
+          && m.product.price === base.product.price && m.product.priceText === base.product.priceText);
+      });
+      check('MRG-03', 'remote 为 null/失败/结构缺失时原样回退 seed 保首屏', allFallback,
+        '6 种异常载荷全部回退=' + allFallback + '；seed 未变化 priceText=' + base.product.priceText);
+    }
+
     // ---- 2.2 guest 写 403 ----
     const guestWrite = await call('PUT', '/api/admin/store', { storeName: '蜜柚店' });
     check('API-03', 'guest 写操作 403', guestWrite.status === 403 && guestWrite.json && guestWrite.json.success === false,
