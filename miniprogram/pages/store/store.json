@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "店铺详情",
+  "usingComponents": {
+    "display-badge": "/components/display-badge/display-badge",
+    "sku-picker": "/components/sku-picker/sku-picker",
+    "dialog": "/components/dialog/dialog",
+    "lazy-image": "/components/lazy-image/lazy-image"
+  }
+}

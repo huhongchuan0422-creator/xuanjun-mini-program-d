@@ -1,0 +1,3 @@
+<view class="sk" wx:if="{{show}}">
+  <view class="sk-block" wx:for="{{_rows}}" wx:key="id" style="height:{{item.h}}rpx"></view>
+</view>

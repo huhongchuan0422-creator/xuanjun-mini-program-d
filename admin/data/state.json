@@ -1,0 +1,53 @@
+{
+  "_运行时说明": "本文件由 admin/server.js 读写，保存第一阶段本地展示的草稿/发布状态与店铺/商品编辑结果。回滚方式见 admin/README.md。",
+  "_来源明细": {
+    "storeId": "【用户提供】AXSC-001",
+    "storeName": "【用户提供】蜜柚店",
+    "productId": "【待确认：真实商品ID，当前为合成占位 SYN-P001】",
+    "price": "【待确认：真实价格，当前合成占位为 null】",
+    "stock": "【待确认：真实库存，当前合成占位为 null】",
+    "displayStatus": "【本团推导·本地测试状态，非真实发布】"
+  },
+  "source": "synthetic-local",
+  "synthetic": true,
+  "schemaVersion": 1,
+  "displayStatus": "draft",
+  "store": {
+    "storeId": "AXSC-001",
+    "storeName": "蜜柚店",
+    "coverImage": "/placeholder-image.svg",
+    "description": "【合成占位】店铺简介待商家提供，本轮仅验证展示与后台编辑链路。"
+  },
+  "product": {
+    "productId": "SYN-P001",
+    "name": "【合成占位】示例商品",
+    "price": null,
+    "priceText": "【待确认：真实价格】",
+    "stock": null,
+    "stockText": "【待确认：真实库存】",
+    "images": [
+      "/placeholder-image.svg"
+    ],
+    "specs": [
+      {
+        "name": "【合成占位】规格",
+        "options": [
+          "【待确认】选项A",
+          "【待确认】选项B"
+        ]
+      }
+    ],
+    "richText": [
+      {
+        "type": "text",
+        "value": "【合成占位】图文说明待商家提供；本轮不上传任何图片原图。"
+      }
+    ]
+  },
+  "_保留项": {
+    "payment": "【分阶段保留】收款状态占位，本轮不实现、不标记为成功",
+    "trade": "【分阶段保留】交易状态占位，本轮不实现、不标记为成功",
+    "onboarding": "【分阶段保留】商家入驻占位，本轮不实现",
+    "ocr": "【分阶段保留】资质 OCR 占位，本轮不实现"
+  }
+}

@@ -1,0 +1,25 @@
+.avatar-btn {
+  width: 180rpx;
+  height: 180rpx;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  line-height: normal;
+  overflow: hidden;
+}
+.avatar-btn::after { border: none; }
+.avatar-img {
+  display: block;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  background: #f2f2f2;
+}
+.avatar-hint {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+}

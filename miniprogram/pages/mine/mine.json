@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "avatar-button": "/components/avatar-button/avatar-button"
+  }
+}

@@ -1,0 +1,59 @@
+/* app.wxss —— 清爽主题（CSS 变量）。柚子暖橙主色，留白多、层级浅。架构面固化。 */
+page {
+  --color-primary: #E8952E;        /* 蜜柚暖橙，主色 */
+  --color-primary-dark: #C97A17;
+  --color-primary-light: #FBE9D2;
+  --color-bg: #F7F8FA;
+  --color-card: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-text-sub: #8A8F99;
+  --color-border: #EDEFF2;
+  --color-warn: #B26A00;           /* 「仅展示／不支持在线下单」提示色 */
+  --color-warn-bg: #FFF4E2;
+  --radius: 20rpx;
+  --radius-sm: 12rpx;
+  --gap: 24rpx;
+  --gap-sm: 16rpx;
+  --shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.05);
+  --safe-bottom: env(safe-area-inset-bottom);
+
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  padding: var(--gap);
+  padding-bottom: calc(var(--gap) + var(--safe-bottom));
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--gap);
+}
+
+.row { display: flex; align-items: center; gap: var(--gap-sm); }
+.col { display: flex; flex-direction: column; gap: var(--gap-sm); }
+.muted { color: var(--color-text-sub); font-size: 24rpx; }
+.price { color: var(--color-primary-dark); font-weight: 600; }
+
+/* 仅展示 / 不支持在线下单 角标【用户提供】 */
+.badge-display {
+  color: var(--color-warn);
+  background: var(--color-warn-bg);
+  border-radius: var(--radius-sm);
+  padding: 6rpx 16rpx;
+  font-size: 24rpx;
+}
+
+/* 首屏柚子头图：具体文件由小程序开发面产出，暂用占位背景色，无死链。 */
+.hero-image {
+  width: 100%;
+  height: 360rpx;
+  border-radius: var(--radius);
+  background: var(--color-primary-light);
+}

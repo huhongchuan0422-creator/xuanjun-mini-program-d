@@ -1,0 +1,16 @@
+<!-- 同一商家同一商品的直达卡片；点击仅 triggerEvent，由页面统一路由到店铺详情 -->
+<view class="store-card" bindtap="onTap" hover-class="store-card--hover">
+  <lazy-image class="store-card__img" src="{{store.product.image}}" mode="aspectFill" />
+  <view class="store-card__body">
+    <view class="store-card__name">{{store.storeName}}</view>
+    <view class="store-card__title">{{store.product.title}}</view>
+    <view class="store-card__meta">
+      <text class="store-card__price">{{store.product.priceText}}</text>
+      <text class="store-card__stock">{{store.product.stockText}}</text>
+    </view>
+    <view class="store-card__footer">
+      <display-badge wx:if="{{showBadge}}" />
+      <text class="store-card__go">查看详情 ›</text>
+    </view>
+  </view>
+</view>

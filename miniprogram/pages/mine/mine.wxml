@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="state state--{{authState === 'guest' ? 'out' : 'local'}}">
+    {{authState === 'guest' ? '已退出/登录过期（本地展示态，非真实登录）' : '本地展示态：已保存头像（非真实登录）'}}
+  </view>
+
+  <view class="profile">
+    <avatar-button avatarUrl="{{avatarUrl}}" bind:chooseavatar="onChooseAvatar" />
+    <view class="profile__desc">{{avatarUrl ? '已选择头像，仅本机缓存展示' : '未授权：显示占位圆头像'}}</view>
+    <view class="profile__tip">用户主动点击才唤起头像选择；不强制授权、不索取手机号、不上传头像。</view>
+  </view>
+
+  <button class="logout" bindtap="onLogout">退出（清除本地展示态）</button>
+  <view class="notice">展示数据·非真实交易；本页不代表已完成微信登录或身份认证。</view>
+</view>

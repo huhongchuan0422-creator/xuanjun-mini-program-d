@@ -1,0 +1,5 @@
+<!-- 微信头像填写能力：用户主动点击 chooseAvatar，仅本地展示，不索手机号、不上传 -->
+<button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" aria-label="选择微信头像">
+  <image class="avatar-img" src="{{avatarUrl || placeholder}}" mode="aspectFill" />
+</button>
+<view class="avatar-hint" wx:if="{{showHint}}">{{hint}}</view>

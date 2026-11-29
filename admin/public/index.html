@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <!-- 仅本地回环使用，禁止被搜索引擎或外部站点嵌入 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>展示版管理后台（本地模拟）</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 顶部：明确标注本地模拟，避免把演示态误认为真实授权/真实发布 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>展示版管理后台</h1>
+        <p class="subtitle">第一阶段 · 本地零依赖演示　<span class="tag tag-warn">本地模拟角色，非真实授权</span></p>
+      </div>
+      <div class="session-box" aria-live="polite">
+        <span class="label">当前会话</span>
+        <strong id="sessionRole">guest</strong>
+        <span id="sessionStatus" class="tag tag-plain">active</span>
+        <span id="sessionNote" class="hint-inline"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左栏：角色与操作 -->
+    <section class="card" aria-labelledby="roleTitle">
+      <h2 id="roleTitle">1. 本地角色切换</h2>
+      <p class="desc">仅模拟角色切换，不伪造微信身份、不索取手机号、不涉及任何密钥。</p>
+      <div class="btn-row">
+        <button type="button" data-role="guest" class="btn btn-ghost">游客（只读）</button>
+        <button type="button" data-role="merchant" class="btn btn-primary">商家（本店）</button>
+        <button type="button" data-role="ops" class="btn btn-ghost">运营（最小权限）</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btnExpire" class="btn btn-ghost">模拟会话过期</button>
+        <button type="button" id="btnRefreshSession" class="btn btn-ghost">刷新会话状态</button>
+      </div>
+      <p id="scopeNote" class="hint"></p>
+
+      <!-- 展示状态：draft/published 仅本地语义 -->
+      <div class="divider"></div>
+      <h2>2. 展示状态（本地）</h2>
+      <p class="desc">draft / published 仅在本机生效，<strong>不代表真实发布</strong>。</p>
+      <div class="status-line">
+        <span>当前：</span>
+        <strong id="currentStatus" class="status-badge">draft</strong>
+        <span id="currentStatusLabel" class="hint-inline"></span>
+      </div>
+      <div class="btn-row">
+        <button type="button" data-status="draft" class="btn btn-ghost">设为草稿</button>
+        <button type="button" data-status="published" class="btn btn-ghost">设为已发布（本地）</button>
+      </div>
+    </section>
+
+    <!-- 右栏：编辑与核对 -->
+    <div class="column">
+      <!-- 店铺编辑 -->
+      <section class="card" aria-labelledby="storeTitle">
+        <div class="card-head">
+          <h2 id="storeTitle">3. 店铺信息</h2>
+          <span class="tag tag-plain">storeId：AXSC-001【用户提供】</span>
+        </div>
+        <form id="storeForm" class="form-grid">
+          <label>
+            <span>店铺名称</span>
+            <input name="storeName" maxlength="40" required autocomplete="off">
+          </label>
+          <label>
+            <span>封面图路径（仅本站相对路径）</span>
+            <input name="coverImage" maxlength="200" autocomplete="off">
+            <small>只存路径，不上传图片原图；真实路径【待确认】</small>
+          </label>
+          <label class="full">
+            <span>店铺简介</span>
+            <textarea name="description" rows="3" maxlength="500"></textarea>
+          </label>
+          <div class="form-actions full">
+            <button type="submit" class="btn btn-primary">保存店铺</button>
+            <span class="hint">商家可保存；游客与运营（最小权限）会被拒绝并提示 403</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- 商品编辑 -->
+      <section class="card" aria-labelledby="productTitle">
+        <div class="card-head">
+          <h2 id="productTitle">4. 商品与规格图文</h2>
+          <span class="tag tag-plain">productId：SYN-P001【待确认：真实商品ID】</span>
+        </div>
+        <form id="productForm" class="form-grid">
+          <label>
+            <span>商品名称</span>
+            <input name="name" maxlength="60" required autocomplete="off">
+          </label>
+          <label>
+            <span>图片路径（英文逗号分隔，最多 12 个）</span>
+            <input name="images" maxlength="1000" autocomplete="off">
+            <small>示例：/placeholder-image.svg；真实图片【待确认】</small>
+          </label>
+          <label>
+            <span>价格展示文案【待确认：真实价格】</span>
+            <input name="priceText" maxlength="60" autocomplete="off">
+          </label>
+          <label>
+            <span>库存展示文案【待确认：真实库存】</span>
+            <input name="stockText" maxlength="60" autocomplete="off">
+          </label>
+          <label class="full">
+            <span>规格（每行一组：规格名: 选项A|选项B）</span>
+            <textarea name="specs" rows="3" spellcheck="false"></textarea>
+          </label>
+          <label class="full">
+            <span>图文（每行一段：文本: 内容　或　图片: /路径）</span>
+            <textarea name="richText" rows="4" spellcheck="false"></textarea>
+            <small>文本按纯文本展示，不解析 HTML；图片只填路径，不收原图内容</small>
+          </label>
+          <div class="form-actions full">
+            <button type="submit" class="btn btn-primary">保存商品</button>
+            <span class="hint">真实价格/库存数值本轮不接入，仅允许编辑占位文案</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- 只读核对区 -->
+      <section class="card" aria-labelledby="readonlyTitle">
+        <h2 id="readonlyTitle">5. 只读核对区（分阶段保留）</h2>
+        <p class="desc">以下内容仅占位，<strong>本轮不实现、不标记为成功</strong>，不对前端输出业务结论。</p>
+        <div class="readonly-grid">
+          <div class="readonly-item">
+            <span>收款状态</span>
+            <strong>【分阶段保留】未接入</strong>
+          </div>
+          <div class="readonly-item">
+            <span>交易状态</span>
+            <strong>【分阶段保留】未接入</strong>
+          </div>
+          <div class="readonly-item">
+            <span>商家入驻</span>
+            <strong>【分阶段保留】未接入</strong>
+          </div>
+          <div class="readonly-item">
+            <span>资质 OCR</span>
+            <strong>【分阶段保留】未接入</strong>
+          </div>
+        </div>
+        <details class="preview">
+          <summary>查看前端当前读取的展示数据（只读）</summary>
+          <pre id="displayPreview">加载中…</pre>
+        </details>
+      </section>
+
+      <!-- 审计日志 -->
+      <section class="card" aria-labelledby="auditTitle">
+        <div class="card-head">
+          <h2 id="auditTitle">6. 脱敏审计日志</h2>
+          <button type="button" id="btnRefreshAudit" class="btn btn-ghost btn-small">刷新日志</button>
+        </div>
+        <p class="desc">只记录动作、白名单字段名、角色与打码 IP；不含图片原图、密钥、手机号原文。服务重启即清空。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>时间</th><th>角色</th><th>动作</th><th>字段（仅名称）</th><th>结果</th><th>IP</th></tr>
+            </thead>
+            <tbody id="auditBody">
+              <tr><td colspan="6">加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 统一提示条：所有操作结果都在此可见，不用 alert -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

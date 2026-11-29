@@ -1,0 +1,74 @@
+{
+  "_meta": {
+    "title": "四类 OCR 合成夹具（成功 / 不清晰 / 超时 / 取消）",
+    "owner": "范明律（质量合规）",
+    "scope": "第一阶段展示版——仅预留验证入口，本轮不实现 OCR",
+    "source": "【本团推导】合成的测试夹具，非真实业务数据",
+    "disclaimer": "仅合成夹具，禁止真证件试验；严禁放入任何真实银行卡/身份证/证件信息",
+    "usage": "供后续 OCR 能力接入时的边界验证用例预留；本轮仅声明 expected 契约，不执行",
+    "fields": {
+      "caseId": "夹具唯一编号",
+      "input": "合成图片文件名占位（真实文件本轮不落地）",
+      "expected": "期望的归一化结果/状态契约",
+      "note": "边界说明与安全限制"
+    }
+  },
+  "cases": [
+    {
+      "caseId": "OCR-SUCCESS-001",
+      "input": {
+        "fileName": "【待确认：合成图片文件名】synth_clear_card.png",
+        "kind": "合成-清晰文本图",
+        "contentNote": "仅含程序生成的虚构字符，如 'SYNTHETIC-TEXT-0001'，无任何真实个人信息"
+      },
+      "expected": {
+        "status": "success",
+        "text": "可解析出归一化文本；字段结构与后续 OCR 契约一致【待确认：字段schema】",
+        "ui": "成功态提示，展示识别结果占位"
+      },
+      "note": "仅合成夹具，禁止真证件试验"
+    },
+    {
+      "caseId": "OCR-BLURRY-002",
+      "input": {
+        "fileName": "【待确认：合成图片文件名】synth_blurry.png",
+        "kind": "合成-模糊/低对比度图",
+        "contentNote": "程序生成的模糊文本，不含真实信息"
+      },
+      "expected": {
+        "status": "needs_retry_or_low_confidence",
+        "ui": "提示不清晰/低置信度，引导重拍；不得静默当作成功结果落库",
+        "noCrash": true
+      },
+      "note": "仅合成夹具，禁止真证件试验"
+    },
+    {
+      "caseId": "OCR-TIMEOUT-003",
+      "input": {
+        "fileName": "【待确认：合成图片文件名】synth_timeout_trigger.png",
+        "kind": "合成-触发超时的占位图（超时由 mock 延迟注入，非图片本身）",
+        "contentNote": "超时用测试注入的延迟模拟，图片本身为合成占位"
+      },
+      "expected": {
+        "status": "timeout",
+        "ui": "超时后给出可重试入口，不卡死、不重复扣费/重复提交",
+        "retryable": true
+      },
+      "note": "仅合成夹具，禁止真证件试验"
+    },
+    {
+      "caseId": "OCR-CANCEL-004",
+      "input": {
+        "fileName": "【待确认：合成图片文件名】synth_cancel.png",
+        "kind": "合成-用户主动取消场景占位图",
+        "contentNote": "取消为用户交互模拟，图片为合成占位"
+      },
+      "expected": {
+        "status": "cancelled",
+        "ui": "取消后静默返回原界面，不报错、不产生任何识别结果",
+        "noSideEffect": true
+      },
+      "note": "仅合成夹具，禁止真证件试验"
+    }
+  ]
+}

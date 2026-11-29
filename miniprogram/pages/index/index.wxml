@@ -1,0 +1,41 @@
+<view class="page">
+  <!-- 首屏：本地 seed 立即渲染，不等待网络，避免白屏 -->
+  <view class="hero">
+    <image class="hero__img" src="{{store.product.image}}" mode="aspectFill" />
+    <view class="hero__shade"></view>
+    <view class="hero__content">
+      <view class="hero__store">{{store.storeName}}</view>
+      <view class="hero__title">{{store.product.title}}</view>
+      <view class="hero__badge"><display-badge variant="strong" /></view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel__row">
+      <text class="panel__label">售价</text>
+      <text class="panel__value">{{store.product.priceText}}</text>
+    </view>
+    <view class="panel__row">
+      <text class="panel__label">库存</text>
+      <text class="panel__value">{{store.product.stockText}}</text>
+    </view>
+    <view class="panel__row">
+      <text class="panel__label">展示状态</text>
+      <text class="panel__value">{{store.product.status}}（{{store.product.statusLabel}}）</text>
+    </view>
+    <view class="panel__id">
+      商家 {{store.storeId}}【用户提供】 · 商品 {{store.product.id}}（{{store.product.idSource}}）
+    </view>
+    <view class="panel__tag">{{store.sourceTag}}</view>
+  </view>
+
+  <!-- 中部直达卡片：与推荐页共用同一路由，2 次点击内到详情 -->
+  <view class="section-title">爱心商城 · 直达</view>
+  <store-card store="{{store}}" bind:tap="onCardTap" />
+
+  <!-- 本地 API 连接状态：失败保留首屏并可重试 -->
+  <view class="remote remote--{{remoteState}}" wx:if="{{remoteState !== 'idle'}}">
+    <text class="remote__text">{{remoteText}}</text>
+    <button class="remote__btn" size="mini" wx:if="{{remoteState === 'fail'}}" bindtap="onRetry">重试连接</button>
+  </view>
+</view>

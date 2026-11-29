@@ -1,0 +1,38 @@
+.store-card {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin: 24rpx 0;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.04);
+}
+.store-card--hover { opacity: 0.85; }
+.store-card__img {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 14rpx;
+  flex: none;
+  background: #f7f7f7;
+  overflow: hidden;
+}
+.store-card__body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+.store-card__name { font-size: 30rpx; font-weight: 600; color: #1a1a1a; }
+.store-card__title { font-size: 24rpx; color: #666; margin-top: 6rpx; }
+.store-card__meta { display: flex; flex-direction: column; margin-top: 10rpx; }
+.store-card__price { font-size: 26rpx; color: #e64340; }
+.store-card__stock { font-size: 22rpx; color: #999; margin-top: 4rpx; }
+.store-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12rpx;
+}
+.store-card__go { font-size: 24rpx; color: #576b95; }

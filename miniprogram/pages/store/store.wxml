@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="back" bindtap="onBack">‹ 返回</view>
+
+  <lazy-image class="hero" src="{{store.product.image}}" mode="aspectFill" />
+  <view class="hero-tag"><display-badge variant="strong" /></view>
+
+  <view class="panel">
+    <view class="panel__title">{{store.storeName}}</view>
+    <view class="panel__line">商家 ID：{{store.storeId}}【用户提供】</view>
+    <view class="panel__line">商品 ID：{{store.product.id}}（{{store.product.idSource}}）</view>
+    <view class="panel__line">路由参数：{{routeStoreId}} / {{routeProductId}} · 与 seed 一致：{{idMatched ? '是' : '否（展示版仍以 seed 为准）'}}</view>
+    <view class="panel__line">售价：{{store.product.priceText}}</view>
+    <view class="panel__line">库存：{{store.product.stockText}}</view>
+    <view class="panel__line">展示状态：{{store.product.status}}（{{store.product.statusLabel}}）</view>
+    <view class="panel__tag">{{store.sourceTag}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="panel__title">规格（仅展示）</view>
+    <view class="panel__hint">规格 / 价格 / 库存均为合成占位，{{store.sourceTag}}。不可加入购物车，不支持下单。</view>
+    <button class="sku-open" bindtap="openSku">查看展示规格</button>
+    <sku-picker
+      show="{{skuShow}}"
+      specs="{{store.specs}}"
+      skus="{{store.skus}}"
+      actionText="关闭（不可下单）"
+      bind:change="onSkuChange"
+      bind:confirm="onSkuConfirm"
+      bind:close="closeSku"
+    />
+  </view>
+
+  <view class="panel">
+    <view class="panel__title">图文区（本地占位）</view>
+    <lazy-image class="gallery" src="{{store.product.image}}" mode="aspectFill" />
+    <view class="panel__hint">本地占位图【待确认：真实图文素材】；不描述商品功效，不作真实性承诺。</view>
+  </view>
+
+  <view class="panel">
+    <view class="panel__title">商家信息</view>
+    <view class="panel__line">商家名称：{{store.storeName}}【用户提供】</view>
+    <view class="panel__line">商家 ID：{{store.storeId}}【用户提供】</view>
+    <view class="panel__line">说明：{{store.description}}</view>
+    <view class="panel__hint">第一阶段为展示版，未开放入驻 / OCR / 收款。</view>
+  </view>
+
+  <comp-dialog
+    visible="{{dialogVisible}}"
+    title="仅展示，不支持下单"
+    content="展示数据·非真实交易，不能加入购物车、不能支付。"
+    okText="知道了"
+    cancelText=""
+    bind:ok="closeDialog"
+  />
+</view>

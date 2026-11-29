@@ -1,0 +1,10 @@
+<view class="mask" wx:if="{{visible}}" bindtap="onMask">
+  <view class="dlg" catchtap="noop">
+    <text class="dlg-title">{{title}}</text>
+    <text class="dlg-content">{{content}}</text>
+    <view class="dlg-actions">
+      <button wx:if="{{cancelText}}" class="dlg-cancel" bindtap="onCancel">{{cancelText}}</button>
+      <button class="dlg-ok" bindtap="onOk">{{okText}}</button>
+    </view>
+  </view>
+</view>

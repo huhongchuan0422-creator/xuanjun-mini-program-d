@@ -1,0 +1,20 @@
+<view class="mask" wx:if="{{show}}" bindtap="onClose"></view>
+<view class="sheet" wx:if="{{show}}">
+  <view class="sheet-head">
+    <image class="sku-img" src="{{matched.image || ''}}" mode="aspectFill" wx:if="{{matched && matched.image}}" />
+    <view class="sku-info">
+      <view class="sku-price">¥{{matched.price !== undefined ? matched.price : '--'}}</view>
+      <view class="sku-stock">{{matched ? (matched.stock > 0 ? '库存 ' + matched.stock : '缺货') : '请选择规格'}}</view>
+    </view>
+    <view class="sku-close" bindtap="onClose">✕</view>
+  </view>
+  <scroll-view scroll-y class="sheet-body">
+    <view class="group" wx:for="{{groups}}" wx:key="name">
+      <view class="group-name">{{item.name}}</view>
+      <view class="chips">
+        <view class="chip {{selected[item.name] === v ? 'chip-active' : ''}}" wx:for="{{item.values}}" wx:key="*this" data-name="{{item.name}}" data-value="{{v}}" bindtap="onPick">{{v}}</view>
+      </view>
+    </view>
+  </scroll-view>
+  <button class="confirm {{matched && matched.stock > 0 ? '' : 'confirm-disabled'}}" bindtap="onConfirm">{{actionText}}</button>
+</view>

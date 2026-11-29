@@ -1,0 +1,1 @@
+<view class="display-badge display-badge--{{variant}}" aria-role="note">{{text}}</view>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-label="合成占位图，非真实商品图片">
+  <rect width="640" height="400" fill="#f3f7f4"/>
+  <rect x="24" y="24" width="592" height="352" rx="18" fill="#ffffff" stroke="#cfe2d5" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="320" cy="160" r="46" fill="#e8f3ec"/>
+  <path d="M296 160h48M320 136v48" stroke="#5a9c74" stroke-width="5" stroke-linecap="round"/>
+  <text x="320" y="258" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#3e6b52">合成占位图</text>
+  <text x="320" y="298" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#7a9585">非真实商品图片 · 本轮不上传任何图片原图</text>
+</svg>

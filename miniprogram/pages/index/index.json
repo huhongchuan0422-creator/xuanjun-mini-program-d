@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "首页",
+  "usingComponents": {
+    "display-badge": "/components/display-badge/display-badge",
+    "store-card": "/components/store-card/store-card"
+  }
+}

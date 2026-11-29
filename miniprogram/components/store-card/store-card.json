@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "display-badge": "/components/display-badge/display-badge",
+    "lazy-image": "/components/lazy-image/lazy-image"
+  }
+}

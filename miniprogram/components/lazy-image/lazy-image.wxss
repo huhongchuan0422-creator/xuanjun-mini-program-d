@@ -1,0 +1,2 @@
+/* 基于真资产改造：补 height:100%，使宿主节点可固定尺寸（缩略图/头图不溢出） */
+.li { width: 100%; height: 100%; display: block; }

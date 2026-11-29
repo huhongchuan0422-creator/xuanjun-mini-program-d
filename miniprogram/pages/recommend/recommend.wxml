@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="head">
+    <view class="head__title">为你推荐</view>
+    <view class="head__sub">同一商家 · 同一商品 · 仅展示</view>
+    <display-badge variant="strong" />
+  </view>
+
+  <!-- 与首页中部卡片完全同一份数据、同一路由 -->
+  <store-card store="{{store}}" bind:tap="onCardTap" />
+
+  <view class="hint">
+    商家 {{store.storeId}}【用户提供】 · 商品 {{store.product.id}}（{{store.product.idSource}}）<br/>
+    {{store.sourceTag}}，不支持在线下单。
+  </view>
+
+  <view class="remote remote--{{remoteState}}" wx:if="{{remoteState === 'fail'}}">
+    <text class="remote__text">{{remoteText}}</text>
+    <button class="remote__btn" size="mini" bindtap="onRetry">重试连接</button>
+  </view>
+</view>

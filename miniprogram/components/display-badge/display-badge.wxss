@@ -1,0 +1,16 @@
+.display-badge {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  line-height: 1.4;
+  background: #fff3e0;
+  color: #b26a00;
+  border: 0.5px solid #ffd591;
+}
+.display-badge--strong {
+  background: #fff1f0;
+  color: #cf1322;
+  border-color: #ffa39e;
+
+}
